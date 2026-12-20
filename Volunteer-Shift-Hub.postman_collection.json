@@ -1,0 +1,173 @@
+{
+  "info": {
+    "name": "Volunteer Shift Hub Lab 02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "ownerId",
+      "value": "1"
+    },
+    {
+      "key": "listingId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create organizer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/profiles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organizationName\": \"River Cleanup Collective\",\n  \"contactEmail\": \"river-team@example.test\",\n  \"mission\": \"Organizes riverside cleanups\",\n  \"causes\": [\n    \"environment\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "List organizers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles"
+      }
+    },
+    {
+      "name": "Get organizer by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{ownerId}}"
+      }
+    },
+    {
+      "name": "Search organizer by tag (case-insensitive)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/search?tag=ENVIRONMENT"
+      }
+    },
+    {
+      "name": "Replace organizer",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/profiles/{{ownerId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organizationName\": \"River Cleanup Collective\",\n  \"contactEmail\": \"river-team@example.test\",\n  \"mission\": \"Organizes riverside cleanups\",\n  \"causes\": [\n    \"environment\",\n    \"community\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Patch organizer mission",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/profiles/{{ownerId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mission\": \"Organizes community riverside cleanups\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create listing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/listings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Riverside sorting shift\",\n  \"description\": \"Saturday 09:00 at the east entrance\",\n  \"causeTags\": [\n    \"cleanup\"\n  ],\n  \"ownerId\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "List listings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/listings"
+      }
+    },
+    {
+      "name": "Get listing by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/listings/{{listingId}}"
+      }
+    },
+    {
+      "name": "Search listings by tag",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/listings/search?tag=CLEANUP"
+      }
+    },
+    {
+      "name": "List by owner",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/listings/by-owner/{{ownerId}}"
+      }
+    },
+    {
+      "name": "Replace listing",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/listings/{{listingId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Riverside sorting shift\",\n  \"description\": \"Saturday 09:00 at the east entrance\",\n  \"causeTags\": [\n    \"cleanup\",\n    \"environment\"\n  ],\n  \"ownerId\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Patch listing description",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/listings/{{listingId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Saturday 09:30 at the east entrance\"\n}"
+        }
+      }
+    }
+  ]
+}
