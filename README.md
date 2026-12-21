@@ -38,7 +38,7 @@ export DB_USERNAME=postgres
 export DB_PASSWORD=your_local_password
 ```
 
-The application configuration uses local-development defaults if these variables are not set. Override them to match your local database. Hibernate uses `ddl-auto=update`; use a managed migration strategy rather than this setting for production.
+The URL and username have local-development defaults; `DB_PASSWORD` must be supplied explicitly. Override all three values to match your local database. Hibernate uses `ddl-auto=update`; use a managed migration strategy rather than this setting for production.
 
 ## Build and start
 
@@ -208,7 +208,8 @@ curl -X PATCH http://localhost:8080/api/listings/1 \
 
 - `./mvnw clean test`: passed; 2 Spring Boot integration tests, 0 failures, 0 errors. Tests use H2 and exercise both resource APIs, validation, PATCH preservation/null behavior, tag matching, missing records/owners, duplicate email handling, and persisted shift ownership.
 - Maven wrapper files are present and `./mvnw -version` launches Maven 3.9.9.
-- PostgreSQL runtime connectivity was not exercised by the automated tests; configure a local PostgreSQL database before starting the application.
+- `./mvnw spring-boot:run` started successfully with the isolated H2 test classpath; `GET /api/profiles` returned HTTP 200 and `[]`. The process was stopped after the smoke test.
+- PostgreSQL runtime connectivity was not verified: the local server does not have the configured default `postgres` role or `volunteer_shift_hub` database. Configure a local PostgreSQL database before starting the application.
 
 ## Request artifacts
 

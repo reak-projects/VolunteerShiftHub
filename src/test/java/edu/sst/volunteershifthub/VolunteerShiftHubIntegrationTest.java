@@ -45,6 +45,9 @@ class VolunteerShiftHubIntegrationTest {
 
     @Test
     void organizerEndpointsValidatePatchAndSearchCompleteTags() throws Exception {
+        mockMvc.perform(get("/api/profiles"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
         mockMvc.perform(post("/api/profiles")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -55,6 +58,13 @@ class VolunteerShiftHubIntegrationTest {
         long firstId = createProfile("River Cleanup", "river@example.test", "environment");
         createProfile("Environmental Group", "environment@example.test", "environmental");
 
+        mockMvc.perform(get("/api/profiles/search").param("tag", "ENVIRONMENT"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].id", is((int) firstId)));
+        mockMvc.perform(get("/api/profiles/search").param("tag", "environmental"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)));
         mockMvc.perform(get("/api/profiles"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)));
@@ -123,21 +133,31 @@ class VolunteerShiftHubIntegrationTest {
 
     @Test
     void shiftEndpointsPersistOwnerAndValidatePatchAndSearchCompleteTags() throws Exception {
+        mockMvc.perform(get("/api/listings"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
         long firstOwnerId = createProfile("First Owner", "first-owner@example.test", "community");
         long secondOwnerId = createProfile("Second Owner", "second-owner@example.test", "community");
 
         long firstShiftId = createShift("Cleanup", "At the river", "cleanup", firstOwnerId);
+        long secondShiftId = createShift("Cleanups", "Different event", "cleanups", firstOwnerId);
+        mockMvc.perform(get("/api/listings/search").param("tag", "CLEANUP"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].id", is((int) firstShiftId)));
+        mockMvc.perform(get("/api/listings/search").param("tag", "cleanups"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].id", is((int) secondShiftId)));
         mockMvc.perform(get("/api/listings"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(1)));
+                .andExpect(jsonPath("$", hasSize(2)));
         mockMvc.perform(get("/api/listings/{id}", firstShiftId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.title", is("Cleanup")))
                 .andExpect(jsonPath("$.ownerId", is((int) firstOwnerId)));
         org.junit.jupiter.api.Assertions.assertEquals(
                 firstOwnerId, shifts.findById(firstShiftId).orElseThrow().getOwner().getId());
-
-        long secondShiftId = createShift("Cleanups", "Different event", "cleanups", firstOwnerId);
 
         mockMvc.perform(patch("/api/listings/{id}", firstShiftId)
                         .contentType(MediaType.APPLICATION_JSON)
