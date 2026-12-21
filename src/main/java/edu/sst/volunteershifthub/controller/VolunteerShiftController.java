@@ -14,7 +14,7 @@ public class VolunteerShiftController {
  @GetMapping public List<VolunteerShiftResponse> findAll(){return service.findAll();}
  @GetMapping("/{id}") public VolunteerShiftResponse findById(@PathVariable Long id){return service.findById(id);}
  @PutMapping("/{id}") public VolunteerShiftResponse replace(@PathVariable Long id,@Valid @RequestBody VolunteerShiftReplaceRequest r){return service.replace(id,r);}
- @PatchMapping("/{id}") public VolunteerShiftResponse patch(@PathVariable Long id,@RequestBody VolunteerShiftPatchRequest r){return service.patch(id,r);}
+ @PatchMapping("/{id}") public VolunteerShiftResponse patch(@PathVariable Long id,@Valid @RequestBody VolunteerShiftPatchRequest r){return service.patch(id,r);}
  @GetMapping("/search") public List<VolunteerShiftResponse> searchByTag(@RequestParam String tag){return service.searchByTag(tag);}
  @GetMapping("/by-owner/{ownerId}") public List<VolunteerShiftResponse> findByOwnerId(@PathVariable Long ownerId){return service.findByOwnerId(ownerId);}
 }

@@ -14,6 +14,6 @@ public class OrganizerProfileController {
  @GetMapping public List<OrganizerProfileResponse> findAll(){return service.findAll();}
  @GetMapping("/{id}") public OrganizerProfileResponse findById(@PathVariable Long id){return service.findById(id);}
  @PutMapping("/{id}") public OrganizerProfileResponse replace(@PathVariable Long id,@Valid @RequestBody OrganizerProfileReplaceRequest r){return service.replace(id,r);}
- @PatchMapping("/{id}") public OrganizerProfileResponse patch(@PathVariable Long id,@RequestBody OrganizerProfilePatchRequest r){return service.patch(id,r);}
+ @PatchMapping("/{id}") public OrganizerProfileResponse patch(@PathVariable Long id,@Valid @RequestBody OrganizerProfilePatchRequest r){return service.patch(id,r);}
  @GetMapping("/search") public List<OrganizerProfileResponse> searchByTag(@RequestParam String tag){return service.searchByTag(tag);}
 }
